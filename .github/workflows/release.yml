@@ -1,0 +1,15 @@
+# A tag puts the data files into a release: the examples download them from there.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release create "$GITHUB_REF_NAME" *.npz --title "$GITHUB_REF_NAME" --notes-file README.md
+        env:
+          GH_TOKEN: ${{ github.token }}
